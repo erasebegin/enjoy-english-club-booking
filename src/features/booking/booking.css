@@ -1,0 +1,1104 @@
+/* ==========================================================================
+   Enjoy English Club · booking page
+   Scoped under .booking-page so it can share tokens with the landing page.
+   ========================================================================== */
+
+.booking-page {
+  min-height: 100vh;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.booking-page :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.booking-page :where(button:disabled) {
+  color: #a29a8e;
+  cursor: default;
+}
+
+.booking-page :where(a, button, input):focus-visible {
+  outline: 3px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.booking-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.booking-header {
+  border-bottom: 1px solid var(--sand);
+}
+
+.booking-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(90%, 1260px);
+  height: 84px;
+  margin-inline: auto;
+}
+
+.booking-page .brand-mark {
+  width: 50px;
+}
+
+.booking-page .brand-name {
+  color: #ac7728;
+  font-size: 23px;
+  letter-spacing: -1.2px;
+}
+
+.booking-page .brand-tagline {
+  margin-top: 4px;
+  letter-spacing: 6px;
+}
+
+.booking-home-link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.booking-home-link:hover {
+  border-color: var(--gold-deep);
+  color: var(--bronze);
+}
+
+/* --------------------------------------------------------------------------
+   Page title
+   -------------------------------------------------------------------------- */
+
+.booking-main {
+  width: min(92%, 1080px);
+  margin: 36px auto 60px;
+}
+
+.booking-title {
+  margin: 0 0 40px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5vw, 62px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.booking-title:focus {
+  outline: none;
+}
+
+.booking-title-accent {
+  position: relative;
+  display: inline-block;
+  color: #a86e1a;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.booking-title-word {
+  display: inline-block;
+  transform: skewX(-6deg);
+}
+
+.booking-title-underline {
+  position: absolute;
+  left: -2%;
+  bottom: -10%;
+  width: 105%;
+  height: auto;
+  color: var(--button);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Step headings + shared panel styling
+   -------------------------------------------------------------------------- */
+
+.booking-step-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.step-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--champagne);
+  color: var(--bronze);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.teacher-card,
+.booking-panel {
+  border: 1px solid var(--sand);
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.booking-panel {
+  padding: 28px 32px;
+}
+
+/* --------------------------------------------------------------------------
+   Step 1 · teacher cards
+   -------------------------------------------------------------------------- */
+
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.teacher-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 4px;
+  padding: 22px 8px 20px;
+  color: var(--ink);
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.teacher-card:hover {
+  border-color: var(--gold);
+}
+
+.teacher-card[aria-pressed="true"] {
+  border-color: #c48b26;
+  background: #fff6df;
+  box-shadow: inset 0 0 0 1px #c48b26;
+}
+
+.teacher-card::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--sand);
+  border-radius: 50%;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.teacher-card[aria-pressed="true"]::after {
+  content: "✓";
+  border-color: #efbc55;
+  background: #efbc55;
+}
+
+.teacher-portrait {
+  display: grid;
+  place-items: center;
+  width: 94px;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(36, 31, 25, 0.06);
+}
+
+.teacher-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.teacher-monogram {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transform: translateY(-1px);
+}
+
+.teacher-portrait--yellow {
+  background: radial-gradient(circle at 34% 28%, #fceaba 0, #f7da8e 68%, #f3d17e 100%);
+  color: #8a5b16;
+}
+
+.teacher-portrait--blue {
+  background: radial-gradient(circle at 34% 28%, #cce7f8 0, #add4f0 68%, #a2cce9 100%);
+  color: #2e5c82;
+}
+
+.teacher-portrait--coral {
+  background: radial-gradient(circle at 34% 28%, #f2c2b4 0, #e8a591 68%, #e39b86 100%);
+  color: #7d3626;
+}
+
+.teacher-portrait--sage {
+  background: radial-gradient(circle at 34% 28%, #d8e7c9 0, #c0d9b2 68%, #b7d2a8 100%);
+  color: #3f5b32;
+}
+
+.teacher-card strong {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.teacher-subject {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Loading + empty states --------------------------------------------------- */
+
+.teacher-skeleton {
+  height: 205px;
+  pointer-events: none;
+}
+
+.teacher-skeleton::after {
+  display: none;
+}
+
+.skeleton {
+  display: block;
+  background: linear-gradient(90deg, #f1ebdf 25%, #faf6ee 42%, #f1ebdf 60%);
+  background-size: 300% 100%;
+  animation: booking-shimmer 1.4s ease infinite;
+}
+
+.skeleton-circle {
+  width: 94px;
+  height: 94px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+}
+
+.skeleton-line {
+  border-radius: 999px;
+}
+
+.skeleton-line--name {
+  width: 72px;
+  height: 22px;
+  margin-top: 6px;
+}
+
+.skeleton-line--subject {
+  width: 96px;
+  height: 14px;
+  margin-top: 8px;
+}
+
+.booking-state,
+.schedule-state {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  min-height: 220px;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.schedule-state {
+  min-height: 360px;
+}
+
+.booking-state p,
+.schedule-state p {
+  max-width: 30em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.booking-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--champagne);
+  border-top-color: var(--gold-deep);
+  border-radius: 50%;
+  animation: booking-spin 0.8s linear infinite;
+}
+
+.booking-alert {
+  margin-bottom: 16px;
+  padding: 11px 16px;
+  border: 1px solid #ecd58f;
+  border-radius: 12px;
+  background: var(--champagne);
+  color: var(--bronze);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.booking-error {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid #e5b4b4;
+  border-radius: 12px;
+  background: #fdeeee;
+  color: #8a2b2b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@keyframes booking-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes booking-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Step 2 · class options
+   -------------------------------------------------------------------------- */
+
+.booking-panel.class-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 36px;
+  padding: 24px;
+}
+
+.class-option-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.class-option-group legend {
+  margin: 0 0 10px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.segmented-toggle {
+  display: flex;
+  padding: 4px;
+  border-radius: 13px;
+  background: #f6f3ec;
+}
+
+.segmented-toggle button {
+  flex: 1;
+  padding: 11px 3px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.segmented-toggle button:hover {
+  background: var(--white);
+}
+
+.segmented-toggle button[aria-pressed="true"],
+.segmented-toggle button[aria-pressed="true"]:hover {
+  border-color: #d7a74b;
+  background: #ffedbd;
+  color: #583909;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Step 3 · calendar and times
+   -------------------------------------------------------------------------- */
+
+.booking-schedule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.calendar-column,
+.time-column {
+  min-width: 0;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+}
+
+.calendar-month {
+  flex: 1;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.calendar-nav {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--sand);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.calendar-nav svg {
+  width: 15px;
+  height: 15px;
+}
+
+.calendar-nav:enabled:hover {
+  background: var(--champagne);
+}
+
+.calendar-nav:disabled {
+  color: #b8ad9d;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  row-gap: 5px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin: 18px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.calendar-blank,
+.calendar-day {
+  width: 40px;
+  height: 40px;
+}
+
+.calendar-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.calendar-day:enabled::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c28a2c;
+}
+
+.calendar-day:enabled:hover {
+  background: var(--champagne);
+}
+
+.calendar-day[aria-pressed="true"]:enabled {
+  background: #efbc55;
+  font-weight: 700;
+}
+
+.calendar-day[aria-pressed="true"]::after {
+  display: none;
+}
+
+.calendar-day:disabled {
+  color: #a29a8e;
+}
+
+.time-column {
+  padding-left: 32px;
+  border-left: 1px solid var(--sand);
+}
+
+.time-date {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.time-info {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.time-slot {
+  padding: 12px 0;
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.time-slot:hover {
+  border-color: var(--gold);
+}
+
+.time-slot[aria-pressed="true"] {
+  border-color: #c48b26;
+  background: #fff6df;
+  box-shadow: inset 0 0 0 1px #c48b26;
+}
+
+.time-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.booking-note {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.schedule-preview {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sand);
+}
+
+/* --------------------------------------------------------------------------
+   Panel footers + buttons
+   -------------------------------------------------------------------------- */
+
+.booking-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sand);
+}
+
+.booking-foot-note {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.booking-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 40px;
+  background: var(--button);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.booking-primary:not(:disabled):hover {
+  background: var(--gold-light);
+  box-shadow: 0 8px 18px rgba(128, 85, 25, 0.12);
+  transform: translateY(-1px);
+}
+
+.booking-primary:disabled {
+  background: #eee9df;
+  color: #756d60;
+  cursor: default;
+}
+
+.booking-text-button {
+  padding: 6px 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.booking-text-button:hover {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.booking-text-button:disabled {
+  color: #a29a8e;
+  text-decoration: none;
+  cursor: default;
+}
+
+/* --------------------------------------------------------------------------
+   Step 4 · details + review
+   -------------------------------------------------------------------------- */
+
+.booking-details,
+.booking-review {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.booking-summary {
+  display: grid;
+  gap: 2px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.booking-summary strong {
+  font-weight: 600;
+}
+
+.booking-summary span {
+  color: var(--muted);
+}
+
+.booking-summary .booking-summary-class {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.booking-summary-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 4px 12px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-summary-dates li {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.booking-summary-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.booking-summary--preview {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.booking-form-note {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.booking-contact {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.booking-field {
+  display: block;
+  margin: 20px 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.booking-field input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid #aa9a81;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.booking-field input:focus-visible {
+  outline: 3px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+/* Confirmation ------------------------------------------------------------- */
+
+.booking-success {
+  max-width: 620px;
+  margin-inline: auto;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.success-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--champagne);
+  color: var(--bronze);
+}
+
+.success-mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.booking-success h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.booking-success-lead {
+  max-width: 28em;
+  margin: 0 auto 22px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.booking-success-summary {
+  text-align: left;
+}
+
+.booking-success-foot {
+  margin-top: 28px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .booking-panel.class-options {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 820px) {
+  .booking-schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .time-column {
+    padding: 22px 0 0;
+    border-top: 1px solid var(--sand);
+    border-left: 0;
+  }
+
+  .teacher-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .teacher-card {
+    padding: 14px 5px;
+  }
+
+  .teacher-portrait {
+    width: 72px;
+  }
+
+  .booking-panel {
+    padding: 20px;
+  }
+
+  .teacher-card strong {
+    font-size: 21px;
+  }
+
+  .teacher-subject {
+    font-size: 14px;
+  }
+
+  .teacher-card::after {
+    top: 9px;
+    right: 9px;
+    width: 16px;
+    height: 16px;
+    font-size: 11px;
+  }
+
+  .teacher-skeleton {
+    height: 164px;
+  }
+
+  .skeleton-circle {
+    width: 72px;
+    height: 72px;
+  }
+
+  .skeleton-line--name {
+    width: 64px;
+    height: 20px;
+  }
+
+  .skeleton-line--subject {
+    width: 84px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .booking-page .brand-mark {
+    width: 35px;
+  }
+
+  .booking-page .brand-name {
+    font-size: 17px;
+    letter-spacing: -1px;
+  }
+
+  .booking-page .brand-tagline {
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+
+  .booking-nav {
+    height: 70px;
+  }
+
+  .booking-home-link {
+    font-size: 14px;
+  }
+
+  .booking-main {
+    margin-top: 25px;
+    margin-bottom: 48px;
+  }
+
+  .booking-title {
+    margin-bottom: 30px;
+  }
+
+  .booking-step-title {
+    font-size: 24px;
+  }
+
+  .booking-panel {
+    padding: 16px 12px;
+  }
+
+  .booking-panel.class-options {
+    gap: 14px;
+    margin-bottom: 28px;
+    padding: 14px 12px;
+  }
+
+  .booking-foot {
+    flex-wrap: wrap;
+  }
+
+  .booking-primary {
+    width: 100%;
+  }
+
+  .calendar-blank,
+  .calendar-day {
+    width: 34px;
+    height: 34px;
+  }
+
+  .calendar-month,
+  .time-date {
+    font-size: 21px;
+  }
+
+  .teacher-grid {
+    margin-bottom: 28px;
+  }
+
+  .teacher-portrait {
+    width: 64px;
+  }
+
+  .teacher-card::after {
+    right: 6px;
+  }
+
+  .time-grid {
+    gap: 8px;
+  }
+
+  .teacher-skeleton {
+    height: 156px;
+  }
+
+  .skeleton-circle {
+    width: 64px;
+    height: 64px;
+  }
+
+  .booking-state,
+  .schedule-state {
+    min-height: 240px;
+    padding: 32px 18px;
+  }
+
+  .booking-success {
+    padding: 28px 16px;
+  }
+
+  .booking-success h2 {
+    font-size: 24px;
+  }
+
+  .booking-alert,
+  .booking-error {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-spinner,
+  .skeleton {
+    animation: none !important;
+  }
+}
