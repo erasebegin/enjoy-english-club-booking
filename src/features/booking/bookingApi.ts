@@ -65,6 +65,9 @@ export interface CreateBookingPayload {
   name: string;
   recurrence: BookingRecurrence;
   isTrial: boolean;
+  age?: number;
+  wechatId?: string;
+  curriculumInterests?: string[];
 }
 
 export interface CreateBookingResponse {

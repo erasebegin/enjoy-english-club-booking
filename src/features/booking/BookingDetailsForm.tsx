@@ -19,7 +19,7 @@ export function BookingDetailsForm(props: BookingDetailsFormProps) {
     >
       <h2 class="booking-step-title">
         <span class="step-badge" aria-hidden="true">
-          4
+          5
         </span>
         填写信息
       </h2>
@@ -27,20 +27,53 @@ export function BookingDetailsForm(props: BookingDetailsFormProps) {
       <BookingSummary controller={booking} />
 
       <p class="booking-form-note">
-        请填写学生姓名。提交后，老师会收到您的预约通知。
+        请填写学生姓名、年龄和家长微信号。提交后，老师会收到您的预约通知。
       </p>
 
+      <div class="booking-details-row">
+        <label class="booking-field">
+          学生姓名
+          <input
+            type="text"
+            name="name"
+            required
+            pattern=".*\S.*"
+            maxlength="100"
+            autocomplete="name"
+            value={booking.studentName()}
+            onInput={(event) => booking.setStudentName(event.currentTarget.value)}
+          />
+        </label>
+
+        <label class="booking-field">
+          年龄（岁）
+          <input
+            type="number"
+            name="age"
+            required
+            min="0"
+            max="17"
+            step="1"
+            inputmode="numeric"
+            value={booking.studentAge()}
+            onInput={(event) => booking.setStudentAge(event.currentTarget.value)}
+          />
+        </label>
+      </div>
+
       <label class="booking-field">
-        学生姓名
+        家长微信号
         <input
           type="text"
-          name="name"
+          name="wechat_uid"
           required
-          pattern=".*\S.*"
+          pattern="\S+"
+          title="请输入不含空格的微信号"
           maxlength="100"
-          autocomplete="name"
-          value={booking.studentName()}
-          onInput={(event) => booking.setStudentName(event.currentTarget.value)}
+          autocapitalize="none"
+          spellcheck={false}
+          value={booking.parentWechat()}
+          onInput={(event) => booking.setParentWechat(event.currentTarget.value)}
         />
       </label>
 

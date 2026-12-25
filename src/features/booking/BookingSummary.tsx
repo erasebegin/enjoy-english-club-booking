@@ -14,6 +14,11 @@ export function BookingSummary(props: BookingSummaryProps) {
     <div class={`booking-summary${props.preview ? " booking-summary--preview" : ""}`}>
       <strong>{booking.summaryTitle()}</strong>
       <span class="booking-summary-class">{booking.summaryClassLine()}</span>
+      <Show when={booking.curriculumLabel()}>
+        <span class="booking-summary-curriculum">
+          课程方向：{booking.curriculumLabel()}
+        </span>
+      </Show>
 
       <Show when={booking.selectedSlot()}>
         <span class="booking-summary-time">{booking.summaryTimeLine()}</span>

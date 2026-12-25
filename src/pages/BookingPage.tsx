@@ -5,6 +5,7 @@ import { BookingReview } from "../features/booking/BookingReview";
 import { BookingSuccess } from "../features/booking/BookingSuccess";
 import { ClassOptions } from "../features/booking/ClassOptions";
 import { createBookingController } from "../features/booking/createBookingController";
+import { CurriculumPicker } from "../features/booking/CurriculumPicker";
 import { SchedulePicker } from "../features/booking/SchedulePicker";
 import { TeacherPicker } from "../features/booking/TeacherPicker";
 import "../features/booking/booking.css";
@@ -12,7 +13,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 
 const PAGE_TITLE = "预约课程｜Enjoy English Club";
 const PAGE_DESCRIPTION =
-  "预约 Enjoy English Club 在线课程：选择老师、课程类型与时长、日期和时间，填写学生信息，轻松完成预约。";
+  "预约 Enjoy English Club 在线课程：选择课程方向、老师、课程类型与时长、日期和时间，填写学生信息，轻松完成预约。";
 
 export function BookingPage() {
   usePageMeta(PAGE_TITLE, PAGE_DESCRIPTION);
@@ -33,6 +34,8 @@ export function BookingPage() {
     focusTitle();
   }
 
+  const handleCurriculumContinue = () => runAndFocus(booking.continueToChoose);
+  const handleEditInterests = () => runAndFocus(booking.backToInterests);
   const handleContinue = () => runAndFocus(booking.continueToDetails);
   const handleBack = () => runAndFocus(booking.backToChoose);
   const handleEdit = () => runAndFocus(booking.editDetails);
@@ -78,8 +81,21 @@ export function BookingPage() {
           </em>
         </h1>
 
+        <Show when={booking.step() === "interests"}>
+          <CurriculumPicker controller={booking} onContinue={handleCurriculumContinue} />
+        </Show>
+
         <Show when={booking.step() === "choose"}>
           <div class="booking-choose" id="booking-choose">
+            <div class="booking-prefs">
+              <div class="booking-prefs-copy">
+                <strong>课程方向</strong>
+                <span>{booking.curriculumLabel()}</span>
+              </div>
+              <button type="button" class="booking-link-button" onClick={handleEditInterests}>
+                修改选择
+              </button>
+            </div>
             <TeacherPicker controller={booking} />
             <Show
               when={

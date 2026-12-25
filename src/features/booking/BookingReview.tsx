@@ -26,7 +26,11 @@ export function BookingReview(props: BookingReviewProps) {
 
       <BookingSummary controller={booking} />
 
-      <p class="booking-contact">预约人：{booking.studentName()}</p>
+      <div class="booking-contact">
+        <div>学生姓名：{booking.studentName()}</div>
+        <div>年龄：{booking.studentAge()} 岁</div>
+        <div>家长微信号：{booking.parentWechat()}</div>
+      </div>
 
       <p class="booking-form-note">
         提交后，老师会收到预约通知；确认后即完成预约。

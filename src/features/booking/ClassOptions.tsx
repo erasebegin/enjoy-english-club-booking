@@ -27,7 +27,7 @@ export function ClassOptions(props: ClassOptionsProps) {
     <section class="booking-class-options" aria-labelledby="booking-options-heading">
       <h2 class="booking-step-title" id="booking-options-heading">
         <span class="step-badge" aria-hidden="true">
-          2
+          3
         </span>
         选择课程
       </h2>

@@ -48,7 +48,7 @@ export function SchedulePicker(props: SchedulePickerProps) {
     <section class="booking-pick-time" aria-labelledby="booking-time-heading">
       <h2 class="booking-step-title" id="booking-time-heading">
         <span class="step-badge" aria-hidden="true">
-          3
+          4
         </span>
         选择日期和时间
       </h2>

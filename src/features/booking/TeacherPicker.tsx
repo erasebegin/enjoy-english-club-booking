@@ -15,7 +15,7 @@ export function TeacherPicker(props: TeacherPickerProps) {
     <section class="booking-pick-teacher" aria-labelledby="booking-teacher-heading">
       <h2 class="booking-step-title" id="booking-teacher-heading">
         <span class="step-badge" aria-hidden="true">
-          1
+          2
         </span>
         选择老师
       </h2>

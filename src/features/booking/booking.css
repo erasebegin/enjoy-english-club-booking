@@ -184,7 +184,178 @@
 }
 
 /* --------------------------------------------------------------------------
-   Step 1 · teacher cards
+   Step 1 · curriculum interests
+   -------------------------------------------------------------------------- */
+
+.booking-interests {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.booking-interests .booking-step-title {
+  margin-bottom: 8px;
+}
+
+.booking-step-lead {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.curriculum-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 0;
+  padding: 22px 40px 22px 20px;
+  border: 1px solid var(--sand);
+  border-radius: 18px;
+  background: var(--white);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.curriculum-card:hover,
+.curriculum-card:has(input:checked) {
+  border-color: #c48b26;
+}
+
+.curriculum-card:has(input:checked) {
+  background: #fff6df;
+  box-shadow: inset 0 0 0 1px #c48b26;
+}
+
+.curriculum-card:has(input:focus-visible) {
+  outline: 3px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.curriculum-card input {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #936117;
+  cursor: pointer;
+}
+
+.booking-page .curriculum-card input:focus-visible {
+  outline: none;
+}
+
+.curriculum-cover {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 66px;
+  height: 86px;
+  border-radius: 4px 10px 10px 4px;
+  background: var(--tint);
+  color: var(--tone);
+  box-shadow:
+    inset 6px 0 rgba(0, 0, 0, 0.07),
+    0 3px 0 #eee6d6;
+  transform: rotate(-5deg);
+}
+
+.curriculum-cover svg {
+  width: 40px;
+  margin-left: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.curriculum-copy {
+  display: block;
+  min-width: 0;
+}
+
+.curriculum-copy strong {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.curriculum-copy small {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Curriculum preferences bar on the choose step --------------------------- */
+
+.booking-prefs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding: 15px 20px;
+  border-radius: 14px;
+  background: #faf1dc;
+}
+
+.booking-prefs-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.booking-prefs-copy strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.booking-prefs-copy span {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.booking-link-button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bronze);
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.booking-link-button:hover {
+  color: var(--gold-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Step 2 · teacher cards
    -------------------------------------------------------------------------- */
 
 .teacher-grid {
@@ -417,7 +588,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Step 2 · class options
+   Step 3 · class options
    -------------------------------------------------------------------------- */
 
 .booking-panel.class-options {
@@ -479,7 +650,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Step 3 · calendar and times
+   Step 4 · calendar and times
    -------------------------------------------------------------------------- */
 
 .booking-schedule {
@@ -753,7 +924,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Step 4 · details + review
+   Step 5 · details + review
    -------------------------------------------------------------------------- */
 
 .booking-details,
@@ -785,6 +956,11 @@
 .booking-summary .booking-summary-class {
   color: var(--ink);
   font-weight: 500;
+}
+
+.booking-summary .booking-summary-curriculum {
+  color: var(--muted);
+  font-size: 15px;
 }
 
 .booking-summary-dates {
@@ -822,11 +998,25 @@
 }
 
 .booking-contact {
+  display: grid;
+  gap: 2px;
   margin: 8px 0 20px;
-  color: var(--muted);
+  color: var(--ink);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.8;
   overflow-wrap: anywhere;
+}
+
+.booking-details-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.booking-details-row .booking-field {
+  min-width: 0;
+  margin: 0;
 }
 
 .booking-field {
@@ -918,6 +1108,39 @@
     grid-template-columns: 1fr;
     gap: 16px;
     padding: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .curriculum-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .curriculum-card {
+    padding: 16px 40px 16px 16px;
+  }
+
+  .curriculum-cover {
+    width: 54px;
+    height: 70px;
+  }
+
+  .curriculum-copy strong {
+    font-size: 21px;
+  }
+
+  .curriculum-copy small {
+    font-size: 14px;
+  }
+
+  .booking-prefs {
+    align-items: flex-start;
+  }
+
+  .booking-details-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 

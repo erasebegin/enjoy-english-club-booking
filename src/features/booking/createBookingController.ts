@@ -8,6 +8,7 @@ import {
   type BookingRecurrence,
   type BookingTeacher,
 } from "./bookingApi";
+import { CURRICULUM_PROGRAMS, type CurriculumId } from "./curriculum";
 import {
   BOOKING_MONTHS,
   buildSlotSchedule,
@@ -30,7 +31,7 @@ import {
   type SlotSchedule,
 } from "./bookingDates";
 
-export type BookingStep = "choose" | "details" | "review" | "success";
+export type BookingStep = "interests" | "choose" | "details" | "review" | "success";
 export type LoadStatus = "loading" | "ready" | "error";
 export type SlotsStatus = "idle" | "loading" | "ready" | "error";
 export type SubmitStatus = "idle" | "submitting" | "error";
@@ -46,6 +47,7 @@ export interface BookingConfirmation {
   weekly: boolean;
   trialSeriesNote: string | null;
   name: string;
+  curriculumLabel: string;
 }
 
 const TEACHERS_ERROR = "老师信息加载失败，请检查网络后重试。";
@@ -85,14 +87,19 @@ export function createBookingController(now: Date = new Date()) {
   const [selectedDay, setSelectedDay] = createSignal<number | null>(null);
   const [selectedSlot, setSelectedSlot] = createSignal<SlotOption | null>(null);
 
+  /* Curriculum interests + flow --------------------------------------------- */
+  const [selectedCurriculumIds, setSelectedCurriculumIds] = createSignal<CurriculumId[]>([]);
+
   /* Class options + flow ---------------------------------------------------- */
   const [classKind, _setClassKind] = createSignal<ClassKind>("regular");
   const [durationMinutes, _setDurationMinutes] =
     createSignal<LessonDuration>(DEFAULT_LESSON_MINUTES);
   const [frequency, _setFrequency] = createSignal<BookingFrequency>("single");
 
-  const [step, setStep] = createSignal<BookingStep>("choose");
+  const [step, setStep] = createSignal<BookingStep>("interests");
   const [studentName, setStudentName] = createSignal("");
+  const [studentAge, setStudentAge] = createSignal("");
+  const [parentWechat, setParentWechat] = createSignal("");
   const [submitStatus, setSubmitStatus] = createSignal<SubmitStatus>("idle");
   const [submitError, setSubmitError] = createSignal<string | null>(null);
   const [submitErrorKind, setSubmitErrorKind] = createSignal<SubmitErrorKind>(null);
@@ -118,6 +125,20 @@ export function createBookingController(now: Date = new Date()) {
   });
 
   /* Derived state ----------------------------------------------------------- */
+
+  const selectedCurriculum = createMemo(() =>
+    CURRICULUM_PROGRAMS.filter((program) =>
+      selectedCurriculumIds().includes(program.id),
+    ),
+  );
+
+  const hasCurriculum = createMemo(() => selectedCurriculum().length > 0);
+
+  const curriculumLabel = createMemo(() =>
+    selectedCurriculum()
+      .map((program) => program.name)
+      .join("、"),
+  );
 
   const selectedTeacher = createMemo(
     () => teachers().find((teacher) => teacher.id === selectedTeacherId()) ?? null,
@@ -506,6 +527,33 @@ export function createBookingController(now: Date = new Date()) {
     setSlotsNotice(null);
   }
 
+  function toggleCurriculum(id: CurriculumId) {
+    if (submitStatus() === "submitting") return;
+
+    const current = selectedCurriculumIds();
+    setSelectedCurriculumIds(
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  }
+
+  function continueToChoose() {
+    if (!hasCurriculum()) return;
+
+    setSubmitStatus("idle");
+    setSubmitError(null);
+    setSubmitErrorKind(null);
+    setStep("choose");
+  }
+
+  function backToInterests() {
+    if (submitStatus() === "submitting") return;
+
+    setSubmitStatus("idle");
+    setSubmitError(null);
+    setSubmitErrorKind(null);
+    setStep("interests");
+  }
+
   function continueToDetails() {
     if (slotsStatus() !== "ready" || !selectedSlot()) return;
 
@@ -526,9 +574,17 @@ export function createBookingController(now: Date = new Date()) {
 
   function submitDetails() {
     const name = studentName().trim();
-    if (!name) return;
+    const ageText = studentAge().trim();
+    const wechat = parentWechat().trim();
+    if (!name || !wechat || /\s/.test(wechat)) return;
+    if (!/^\d{1,2}$/.test(ageText)) return;
+
+    const age = Number(ageText);
+    if (!Number.isInteger(age) || age < 0 || age > 17) return;
 
     setStudentName(name);
+    setStudentAge(String(age));
+    setParentWechat(wechat);
     setSubmitStatus("idle");
     setSubmitError(null);
     setSubmitErrorKind(null);
@@ -557,10 +613,27 @@ export function createBookingController(now: Date = new Date()) {
     const slot = selectedSlot();
     const date = selectedDate();
     const name = studentName().trim();
+    const ageText = studentAge().trim();
+    const age = Number(ageText);
+    const wechat = parentWechat().trim();
+    const curriculum = selectedCurriculum();
+    const curriculumNames = curriculum.map((program) => program.name);
     const minutes = durationMinutes();
     const recurrenceValue = recurrence();
     const isTrial = classKind() === "trial";
-    if (!teacher || !slot || !date || !name) return false;
+    if (
+      !teacher ||
+      !slot ||
+      !date ||
+      !name ||
+      !wechat ||
+      !Number.isInteger(age) ||
+      age < 0 ||
+      age > 17 ||
+      curriculumNames.length === 0
+    ) {
+      return false;
+    }
 
     const requestId = (bookingRequestId += 1);
     bookingAbort?.abort();
@@ -581,6 +654,9 @@ export function createBookingController(now: Date = new Date()) {
           name,
           recurrence: recurrenceValue,
           isTrial,
+          age,
+          wechatId: wechat,
+          curriculumInterests: curriculumNames,
         },
         controller.signal,
       );
@@ -603,6 +679,7 @@ export function createBookingController(now: Date = new Date()) {
         weekly: recurrenceValue === "weekly",
         trialSeriesNote: isTrial && recurrenceValue === "weekly" ? TRIAL_SERIES_NOTE : null,
         name,
+        curriculumLabel: curriculumNames.join("、"),
       });
       clearTeacherSlots(teacher.id);
       setSubmitStatus("idle");
@@ -615,6 +692,10 @@ export function createBookingController(now: Date = new Date()) {
         if (error.status === 409) failSubmit(CONFLICT_MESSAGE, "conflict");
         else if (error.status === 400 && /name/i.test(error.message))
           failSubmit("请填写正确的姓名（1–100 个字符）。", "other");
+        else if (error.status === 400 && /age/i.test(error.message))
+          failSubmit("请填写正确的年龄（0–17 岁）。", "other");
+        else if (error.status === 400 && /wechat/i.test(error.message))
+          failSubmit("请填写正确的微信号（不含空格）。", "other");
         else if (error.status === 400) failSubmit("预约信息有误，请检查后重试。", "other");
         else if (error.status === 0) failSubmit("网络连接失败，请检查网络后重试。", "other");
         else failSubmit("提交失败，请稍后重试。", "other");
@@ -654,6 +735,9 @@ export function createBookingController(now: Date = new Date()) {
     slotsCache.clear();
 
     setStudentName("");
+    setStudentAge("");
+    setParentWechat("");
+    setSelectedCurriculumIds([]);
     _setClassKind("regular");
     _setDurationMinutes(DEFAULT_LESSON_MINUTES);
     _setFrequency("single");
@@ -663,7 +747,7 @@ export function createBookingController(now: Date = new Date()) {
     setSubmitError(null);
     setSubmitErrorKind(null);
     setSlotsNotice(null);
-    setStep("choose");
+    setStep("interests");
 
     const first = teachers()[0];
     if (!first) return;
@@ -695,10 +779,16 @@ export function createBookingController(now: Date = new Date()) {
     confirmed,
 
     // selection
+    selectedCurriculumIds,
+    selectedCurriculum,
+    hasCurriculum,
+    curriculumLabel,
     selectedTeacherId,
     selectedTeacher,
     selectedSlot,
     studentName,
+    studentAge,
+    parentWechat,
     monthOffset,
     selectedDay,
     classKind,
@@ -731,6 +821,9 @@ export function createBookingController(now: Date = new Date()) {
     // actions
     retryTeachers,
     retrySlots,
+    toggleCurriculum,
+    continueToChoose,
+    backToInterests,
     selectTeacher,
     setClassKind,
     setDurationMinutes,
@@ -746,6 +839,8 @@ export function createBookingController(now: Date = new Date()) {
     chooseAnotherTime,
     restart,
     setStudentName,
+    setStudentAge,
+    setParentWechat,
   };
 }
 

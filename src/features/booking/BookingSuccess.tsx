@@ -32,6 +32,11 @@ export function BookingSuccess(props: BookingSuccessProps) {
           <div class="booking-summary booking-success-summary">
             <strong>{confirmation().summaryTitle}</strong>
             <span class="booking-summary-class">{confirmation().classLine}</span>
+            <Show when={confirmation().curriculumLabel}>
+              <span class="booking-summary-curriculum">
+                课程方向：{confirmation().curriculumLabel}
+              </span>
+            </Show>
             <span class="booking-summary-time">
               {confirmation().dateLabel}
               {confirmation().weekly ? " · 首节" : ""} {confirmation().timeRangeLabel} ·
@@ -43,7 +48,7 @@ export function BookingSuccess(props: BookingSuccessProps) {
             <Show when={confirmation().trialSeriesNote}>
               {(note) => <small class="booking-summary-note">{note()}</small>}
             </Show>
-            <span class="booking-success-contact">预约人：{confirmation().name}</span>
+            <span class="booking-success-contact">学生：{confirmation().name}</span>
           </div>
         )}
       </Show>
